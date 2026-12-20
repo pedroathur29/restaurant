@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Jabuticaba</title>
+<meta name="description" content="Casa Jabuticaba, cozinha brasileira de brasa e quintal. Prévia comercial de um restaurante fictício.">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='11' fill='%23231019'/%3E%3Cpath d='M16 7c0-3 2-5 5-5' fill='none' stroke='%23231019' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+/* Archivo (SIL Open Font License), latin subset */
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-stretch:62% 100%;font-display:swap;src:url(fonts/archivo-latin.woff2) format("woff2")}
+:root{color-scheme:light;
+ --paper:#fffdfa;--sand:#f3ece3;--ink:#231019;--ember:#a8360f;
+ --mut:#4d3a44;--line:#23101926;--paper-dim:#fffdfae0;
+ --disp:"Archivo",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;scrollbar-color:var(--ember) var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip}
+::selection{background:var(--ink);color:var(--paper)}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:.24em;text-decoration-thickness:1px}
+h1,h2,h3{margin:0;font-weight:400}
+p{margin:0 0 1em;max-width:62ch}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+.d{font-family:var(--disp);font-variation-settings:"wdth" 62;font-weight:800;font-size:clamp(40px,5vw,72px);text-transform:uppercase;line-height:.86;letter-spacing:-.012em}
+.band{padding:clamp(56px,7vw,104px) max(4vw,16px)}
+.wrap{max-width:1360px;margin:0 auto}
+.dark{background:var(--ink);color:var(--paper)}
+.dark ::selection{background:var(--paper);color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:600;font-size:15.5px;text-decoration:none;cursor:pointer;background:var(--ember);color:var(--paper);transition:background .25s,color .25s}
+.btn:hover{background:var(--ink)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.btn.ghost:hover{background:var(--paper);color:var(--ink);box-shadow:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--paper);color:var(--ink);padding:0 max(4vw,16px)}
+nav .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:16px}
+.logo svg{width:26px;height:26px}
+#links{display:flex;gap:4px 26px;justify-content:center;font-size:15.5px;font-weight:500}
+#links a{text-decoration:none;padding:8px 0}
+#links a:not(.btn):hover{color:var(--ember);text-decoration:underline}
+#links .btn{display:none}
+.navcta{min-height:40px;padding:0 18px;font-size:14.5px}
+#mt{display:none;background:none;border:0;width:46px;height:46px;cursor:pointer;color:inherit;justify-self:end}
+#mt span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;transition:.25s}
+
+@media(max-width:900px){
+ nav .wrap{grid-template-columns:auto 1fr}
+ .navcta{display:none}
+ #mt{display:block}
+ #links{position:absolute;left:0;right:0;top:68px;flex-direction:column;align-items:stretch;background:var(--paper);padding:8px max(4vw,16px) 26px;display:none;gap:0}
+ #links.o{display:flex}
+ #links a{padding:16px 0;font-size:22px}
+ #links .btn{display:flex;justify-content:center;margin-top:18px;border:0}
+ nav.o #mt span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}nav.o #mt span:nth-child(2){opacity:0}nav.o #mt span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+}
+
+/* hero: text on paper, the fire beside it at a readable size */
+.hero{padding:clamp(32px,5vw,72px) max(4vw,16px) clamp(48px,6vw,88px)}
+.hgrid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+h1.name{font-family:var(--disp);font-variation-settings:"wdth" 70;font-weight:800;font-size:clamp(46px,6.2vw,88px);line-height:.98;letter-spacing:-.015em;margin-bottom:20px}
+.hgrid .lede{font-size:clamp(20px,1.8vw,24px);line-height:1.45;max-width:30ch;margin-bottom:28px}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-bottom:28px}
+.act .lnk{font-weight:700;font-size:16px}
+.hgrid .now{margin:0;padding-top:20px;font-size:16px}
+.hgrid .now b{font-weight:800;color:var(--ember);margin-right:8px}
+.shot{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:12px;background:var(--ink)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.hgrid>div>*{animation:enter .9s cubic-bezier(.16,1,.3,1) both}
+.hgrid>div>:nth-child(2){animation-delay:.12s}.hgrid>div>:nth-child(3){animation-delay:.24s}.hgrid>div>:nth-child(4){animation-delay:.36s}
+.shot{animation:enter 1.1s cubic-bezier(.16,1,.3,1) .2s both}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* concept */
+.concept h2{font-family:var(--disp);font-variation-settings:"wdth" 80;font-weight:500;font-size:clamp(32px,3.8vw,52px);line-height:1.02;letter-spacing:-.02em;max-width:19ch;text-wrap:balance;margin-bottom:28px}
+.concept .lede{font-size:clamp(18px,1.5vw,21px);color:var(--mut);max-width:52ch;margin:0}
+.rows{margin-top:56px}
+.pil{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,64px);align-items:end;padding:clamp(22px,2.6vw,36px) 0}
+.pil h3{font-size:clamp(44px,5vw,72px);color:var(--ember)}
+.pil p{margin:0 0 .5em;color:var(--mut)}
+.pil b{display:block;color:var(--ink);font-weight:700;font-size:19px;margin-bottom:4px}
+@media(max-width:760px){.pil{grid-template-columns:minmax(0,1fr);gap:6px}.concept .lede{margin-right:0}}
+
+/* featured dishes: small photo, text first */
+.feat{background:var(--sand)}
+.feat .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}
+.feat .head p{max-width:34ch;margin:0}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.fd{display:grid;grid-template-columns:168px minmax(0,1fr);gap:22px;align-items:center;background:var(--paper);border:0;border-radius:12px;padding:16px;text-align:left;cursor:pointer;color:var(--ink)}
+.fd .ph{overflow:hidden;border-radius:8px}
+.fd .pv{aspect-ratio:1;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.fd:hover .pv{transform:scale(1.06)}
+.fd h3{font-weight:800;font-size:21px;line-height:1.25;margin-bottom:6px}
+.fd:hover h3{color:var(--ember)}
+.fd p{margin:0 0 10px;font-size:16px;line-height:1.5}
+.fd .pr{font-weight:800;font-size:19px;color:var(--ember);font-variant-numeric:tabular-nums}
+@media(max-width:1000px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.fd{grid-template-columns:104px minmax(0,1fr);gap:14px;padding:12px;align-items:start}}
+
+.pv{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#0001}
+
+/* menu */
+.menu .head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px;align-items:end;margin-bottom:clamp(36px,4vw,56px)}
+.menu .head p{margin:0;color:var(--mut)}
+.tabs{display:flex;gap:4px 8px;overflow-x:auto;padding-bottom:14px;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:none;cursor:pointer;font-size:18px;font-weight:500;color:var(--mut);transition:color .2s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}
+.tabs button small{font-size:13px;margin-left:5px;vertical-align:super;font-variant-numeric:tabular-nums;font-weight:500}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 48px}
+.chk{position:relative;display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;font-size:15px;font-weight:500;transition:background .2s,color .2s}
+.chk input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chk:has(input:checked){background:var(--ink);color:var(--paper);box-shadow:none}
+.chk:has(input:focus-visible){outline:2px solid var(--ember);outline-offset:2px}
+.srch{margin-left:auto;position:relative;flex:1 1 240px;max-width:360px}
+.srch input{width:100%;min-height:44px;border:0;background:var(--sand);padding:0 16px 0 42px;font-size:16px;border-radius:999px}
+.srch input::placeholder{color:var(--mut);opacity:1}
+.srch svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px}
+.cat{margin-bottom:64px}
+.cat h3{display:flex;align-items:baseline;gap:14px;font-family:var(--disp);font-variation-settings:"wdth" 62;font-weight:800;text-transform:uppercase;font-size:clamp(34px,3.6vw,52px);line-height:1;margin-bottom:8px}
+.cat h3 small{font-family:Archivo,sans-serif;font-variation-settings:"wdth" 100;text-transform:none;font-weight:500;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,80px)}
+.it{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;align-items:start;padding:20px 0;border:0;cursor:pointer;background:none;text-align:left;width:100%;animation:up .4s cubic-bezier(.16,1,.3,1) both}
+.it .pv{width:76px;border-radius:2px;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.it:hover .pv{transform:scale(1.06)}
+.it:hover b{color:var(--ember)}
+.it .tl{display:flex;align-items:baseline;gap:10px}
+.it .tl b{font-weight:600;font-size:17.5px;line-height:1.3;transition:color .2s}
+.it .tl i{flex:1}
+.it .tl span{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.it p{margin:4px 0 8px;color:var(--mut);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 14px}
+.chip{font-size:13px;font-weight:600;color:var(--mut)}
+.chip::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:2px;opacity:.7}
+.chip.v{color:var(--ember)}
+.empty{padding:40px 0;color:var(--mut);font-size:18px}
+.note{font-size:14.5px;color:var(--mut);margin-top:8px}
+@keyframes up{from{opacity:0;transform:translateY(6px)}}
+@media(max-width:860px){.menu .head{grid-template-columns:minmax(0,1fr)}.items{grid-template-columns:minmax(0,1fr)}.srch{margin-left:0;max-width:none}}
+
+/* story: the quote is the peak; photos sit inside the sentence */
+.story{text-align:center}
+.story blockquote{margin:0 auto;max-width:1180px;font-family:var(--disp);font-variation-settings:"wdth" 75;font-weight:500;font-size:clamp(28px,3.4vw,48px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.pill{display:inline-block;width:1.9em;height:.86em;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .06em}
+.pill img{width:100%;height:100%;object-fit:cover}
+.story cite{display:block;font:500 15px/1.4 Archivo,sans-serif;font-style:normal;color:var(--mut);margin-top:24px;letter-spacing:.02em}
+.story .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);text-align:left;margin-top:64px;padding-top:28px}
+.story h2{font-family:var(--disp);font-variation-settings:"wdth" 80;font-weight:600;font-size:clamp(26px,2.6vw,38px);line-height:1.12;letter-spacing:-.01em;max-width:22ch}
+.story .intro p{margin:0}
+.tline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px);text-align:left;margin-top:clamp(56px,7vw,100px)}
+.st strong{display:block;font-family:var(--disp);font-variation-settings:"wdth" 62;font-weight:800;font-size:clamp(44px,4.4vw,64px);line-height:.9;color:var(--ember);margin-bottom:16px}
+.st h3{font-weight:700;font-size:18px;margin-bottom:6px}
+.st p{font-size:16px;margin:0}
+@media(max-width:860px){.story .intro{grid-template-columns:minmax(0,1fr)}.tline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}}
+@media(max-width:460px){.tline{grid-template-columns:minmax(0,1fr)}}
+
+/* gallery */
+.gal{padding-inline:0}
+.gal .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin:0 max(4vw,16px) 36px}
+.gnav{display:flex;gap:8px}
+.rb{width:50px;height:50px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px currentColor;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.rb:hover{background:var(--ink);color:var(--paper);box-shadow:none}
+.rb svg{width:20px;height:20px}
+.track{display:flex;gap:clamp(12px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(4vw,16px) 14px;scroll-padding-inline:max(4vw,16px);scrollbar-width:none}
+.gi{flex:0 0 min(78%,380px);scroll-snap-align:start;margin:0;cursor:zoom-in;background:none;border:0;padding:0;text-align:left;color:inherit}
+.gi .ph{aspect-ratio:4/3;overflow:hidden;border-radius:10px}
+.gi .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.gi:hover .ph img{transform:scale(1.04)}
+.gi figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:15px}
+.gi figcaption b{font-weight:600}
+.gi figcaption span{color:var(--mut);font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:2px;margin:10px max(4vw,16px) 0}
+.dots button{width:30px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:#23101940;transition:.25s}
+.dots button[aria-current=true]::after{background:var(--ember);transform:scale(1.35)}
+
+/* visit + reservation */
+.visit{padding-block:0}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.vis{padding:clamp(80px,10vw,140px) clamp(24px,4vw,72px) clamp(80px,10vw,140px) 0}
+.vis h2{margin-bottom:12px}
+.vis .sub{color:var(--mut);font-size:18px}
+.hrs{margin:36px 0 8px}
+.hr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:8px 12px;font-size:16px}
+.hr b{font-weight:500}
+.hr.t{background:var(--sand);border-radius:8px}
+.hr.t b{font-weight:800;color:var(--ember)}
+.hr span{text-align:right;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.addr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:52px}
+.addr h3{font-weight:700;font-size:17px;margin-bottom:6px}
+.addr p{margin:0;color:var(--mut);font-size:16px}
+.res{background:var(--sand);color:var(--ink);padding:clamp(72px,9vw,140px) 0 clamp(72px,9vw,140px) clamp(24px,4vw,72px);box-shadow:0 0 0 100vmax var(--sand);clip-path:inset(0 -100vmax 0 0)}
+.res h2{margin-bottom:14px}
+.res .lede{font-size:17px;margin-bottom:30px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}
+.fg .w{grid-column:1/-1}
+.res label{display:block;font-size:13.5px;font-weight:600;letter-spacing:.02em;margin-bottom:6px}
+.fi{width:100%;min-height:48px;border:1px solid #23101966;border-radius:8px;background:var(--paper);color:var(--ink);padding:10px 14px;font-size:17px}
+.fi:hover{border-color:var(--ink)}
+.fi:focus{outline:2px solid var(--ember);outline-offset:1px}
+.fi::placeholder{color:var(--mut);opacity:1}
+textarea.fi{min-height:80px;resize:vertical}
+.msg{margin:28px 0 12px;padding:16px 18px;background:var(--paper);border-radius:8px;font-size:15.5px;white-space:pre-wrap}
+
+.warn{color:var(--ember);font-weight:600;font-size:15px;min-height:1.2em;margin:0 0 10px}
+.res .btn{width:100%;justify-content:center;font-size:16.5px;min-height:54px}
+.res .btn.off{background:transparent;color:var(--ember);box-shadow:inset 0 0 0 2px var(--ember)}
+.alt{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:18px;font-size:15.5px}
+@media(max-width:900px){.visit .wrap{grid-template-columns:minmax(0,1fr)}.vis{padding-right:0}.res{padding-left:0;clip-path:inset(0 -100vmax)}}
+@media(max-width:560px){.addr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.fg{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{padding:64px max(4vw,16px) 16px}
+.fcols{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:32px;padding-bottom:48px}
+.fcols .call p{font-family:var(--disp);font-variation-settings:"wdth" 80;font-weight:500;font-size:clamp(24px,2.4vw,34px);line-height:1.15;color:var(--paper);max-width:16ch;margin-bottom:22px}
+.fcols h4{margin:0 0 12px;font-size:13.5px;font-weight:600;letter-spacing:.04em;color:var(--paper-dim)}
+.fcols p,.fcols li{color:var(--paper-dim);font-size:15.5px;margin:0 0 6px}
+.fcols ul{list-style:none;margin:0;padding:0}
+.fcols a{text-decoration:none}.fcols a:hover{text-decoration:underline}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:22px 0;font-size:13.5px;color:var(--paper-dim)}
+@media(max-width:860px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols .call{grid-column:1/-1}}
+@media(max-width:480px){.fcols{grid-template-columns:minmax(0,1fr)}}
+
+/* floating booking */
+.wa{position:fixed;right:max(2vw,14px);bottom:max(2vw,14px);z-index:30;display:flex;align-items:center;gap:9px;min-height:50px;padding:0 20px 0 16px;border-radius:999px;background:var(--ember);color:var(--paper);font-weight:700;text-decoration:none;font-size:15px;box-shadow:0 10px 30px #1a091359;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.wa:hover{transform:translateY(-2px)}
+.wa svg{width:20px;height:20px}
+@media(max-width:560px){.wa span{display:none}.wa{padding:0 15px}}
+
+/* dialog */
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(1000px,94vw);max-height:92vh;overflow:auto;border-radius:3px}
+dialog::backdrop{background:#1a0913e0}
+dialog[open]{animation:pop .4s cubic-bezier(.16,1,.3,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+.dl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.dl.wide{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+.dl .art{background:var(--ink);min-height:300px}
+.dl .art img{width:100%;height:100%;object-fit:cover}
+.dl .tx{padding:clamp(28px,3vw,44px);display:flex;flex-direction:column;gap:14px}
+.dl .tx h3{font-family:var(--disp);font-variation-settings:"wdth" 62;font-weight:800;text-transform:uppercase;font-size:clamp(34px,3.4vw,48px);line-height:.92;padding-right:44px}
+.dl .tx p{color:var(--mut);margin:0}
+.dl .cl{font-size:14px;font-weight:600;color:var(--mut)}
+.dl .pr{font-weight:700;font-size:20px;color:var(--ink)}
+.dl .ctl{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:16px}
+.dl .ctl span{margin-right:auto;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;font-size:24px;line-height:1;z-index:2}
+.x:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:760px){.dl,.dl.wide{grid-template-columns:minmax(0,1fr)}.dl .art{min-height:0}}
+
+/* motion: sparks, the quote that opens its photos, detail transition */
+.sparks{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.arm .pill{clip-path:inset(0 50% round 999px);transition:clip-path .8s cubic-bezier(.16,1,.3,1)}
+.arm .pill~.pill{transition-delay:.28s}
+.arm .pill img{transform:scale(1.5);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.arm.in .pill{clip-path:inset(0 0 round 999px)}
+.arm.in .pill img{transform:scale(1)}
+.res .btn.ready{animation:ready .7s cubic-bezier(.16,1,.3,1)}
+@keyframes ready{40%{box-shadow:0 0 0 10px #a8360f40}100%{box-shadow:0 0 0 18px #a8360f00}}
+dialog.vt[open]{animation:none}
+::view-transition-group(dish){animation-duration:.45s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+::view-transition-old(dish),::view-transition-new(dish){height:100%;object-fit:cover}
+/* entrances */
+@keyframes enter{from{opacity:0;translate:0 48px}}
+.lift{transition:opacity .9s cubic-bezier(.16,1,.3,1),translate 1s cubic-bezier(.16,1,.3,1)}
+.lift:not(.in){opacity:0;translate:0 90px}
+.pil h3{transition:translate 1.1s cubic-bezier(.16,1,.3,1) .1s}
+.pil.lift:not(.in) h3{translate:-18vw 0}
+.wipe .ph{transition:clip-path 1.2s cubic-bezier(.77,0,.18,1)}
+.wipe .ph img{transition:scale 1.8s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.wipe:not(.in) .ph{clip-path:inset(100% 0 0 0)}
+.wipe:not(.in) .ph img{scale:1.45}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg style="display:none"><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></symbol></svg>
+
+<nav id="nav">
+ <div class="wrap">
+  <a class="logo" href="#inicio" aria-label="Casa Jabuticaba, início">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="11" fill="currentColor"/><path d="M16 7c0-3 2-5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="14" r="2.4" fill="#1a0913" opacity=".55"/></svg>
+   Casa Jabuticaba
+  </a>
+  <button id="mt" aria-label="Abrir menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+  <div id="links">
+   <a href="#conceito">A casa</a>
+   <a href="#cardapio">Cardápio</a>
+   <a href="#historia">História</a>
+   <a href="#ambiente">Ambiente</a>
+   <a href="#visite">Horários</a>
+   <a class="btn" href="#reservas">Reservar mesa</a>
+  </div>
+  <a class="btn navcta" href="#reservas">Reservar mesa</a>
+ </div>
+</nav>
+
+<header class="hero" id="inicio">
+ <div class="hgrid">
+  <div>
+   <h1 class="name">Casa Jabuticaba</h1>
+   <p class="lede">Cozinha brasileira de brasa e quintal, servida sem pressa.</p>
+   <div class="act">
+    <a class="btn wa-link" href="#" data-msg="Olá, Casa Jabuticaba! Gostaria de reservar uma mesa.">
+     <svg aria-hidden="true"><use href="#i-wa"/></svg>
+     Reservar pelo WhatsApp</a>
+    <a class="lnk" href="#cardapio">Ver o cardápio</a>
+   </div>
+   <p class="now"><b id="live">Verificando horário…</b><span id="liveSub">Terça a domingo</span><br>Rua Ilhéus, 214, Santa Tereza, BH</p>
+  </div>
+  <figure class="shot">
+   <img src="img/g-brasa-800.webp" srcset="img/g-brasa-480.webp 480w, img/g-brasa-800.webp 800w, img/g-brasa-1100.webp 1100w, img/g-brasa-1400.webp 1400w" sizes="(max-width:860px) 100vw, 600px" alt="Carne assando sobre a grelha da brasa de lenha" width="1400" height="933" fetchpriority="high">
+   <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
+  </figure>
+ </div>
+</header>
+
+<section class="band concept" id="conceito">
+ <div class="wrap">
+  <h2>Comida de casa mineira, pensada com o rigor de uma cozinha de autor.</h2>
+  <p class="lede">A Casa Jabuticaba nasceu do quintal de uma avó em Santa Tereza. A gente cozinha do jeito que se cozinhava ali: fogo baixo, panela de pedra, o que a terra der naquela semana. O cardápio muda com as estações e cada prato conta de onde veio. Fica numa casa de 1938, com horta nos fundos e fogo de lenha aceso desde cedo, ingredientes de pequenos produtores de Minas e um balcão de cachaças para alongar a conversa.</p>
+  <div class="rows">
+   <div class="pil"><h3 class="d">Quintal</h3><p><b>O que cresce aqui vai pro prato.</b> São quarenta espécies na horta da casa: ora-pro-nóbis, taioba, pimentas, ervas e, claro, a jabuticabeira centenária que dá nome à casa e safra para molhos, geleias e licores.</p></div>
+   <div class="pil"><h3 class="d">Brasa</h3><p><b>Lenha de eucalipto de reflorestamento e carvão de coco.</b> Peixes de rio, cortes de boi criado a pasto e legumes inteiros, de produtores a no máximo 80 km daqui, ganham tempo e fumaça antes de chegar à mesa.</p></div>
+   <div class="pil"><h3 class="d">Mesa</h3><p><b>Pratos para dividir, conversa para durar.</b> Servimos ao centro, em louça de ceramistas do Vale do Jequitinhonha, com cachaças de alambique para acompanhar. Um cardápio novo a cada estação.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band feat" id="destaques">
+ <div class="wrap">
+  <div class="head">
+   <h2 class="d">Os pedidos da casa</h2>
+   <p>Toque em um prato para ver os detalhes. Todos estão no cardápio desta estação.</p>
+  </div>
+  <div class="fgrid" id="fgrid"></div>
+ </div>
+</section>
+
+<section class="band menu" id="cardapio">
+ <div class="wrap">
+  <div class="head">
+   <h2 class="d">Cardápio<br>de verão</h2>
+   <p>Filtre por categoria, restrição alimentar ou ingrediente. Os pratos principais servem bem duas pessoas.</p>
+  </div>
+  <div class="tabs" role="toolbar" aria-label="Categorias do cardápio" id="tabs"></div>
+  <div class="tools">
+   <label class="chk"><input type="checkbox" id="fVeg" value="Vegetariano"> Vegetariano</label>
+   <label class="chk"><input type="checkbox" id="fVgn" value="Vegano"> Vegano</label>
+   <label class="chk"><input type="checkbox" id="fSg" value="Sem glúten"> Sem glúten</label>
+   <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar ingrediente ou prato" aria-label="Buscar no cardápio"></div>
+  </div>
+  <div id="list"></div>
+  <p class="note">Preços em reais, ilustrativos. Taxa de serviço opcional de 10%. Informe alergias à equipe: adaptamos o que for possível.</p>
+ </div>
+</section>
+
+<section class="band story" id="historia">
+ <div class="wrap">
+  <blockquote>“Eu queria um lugar onde a comida <span class="pill"><img src="img/g-cozinha-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span> tivesse o gosto de domingo, mas que surpreendesse <span class="pill"><img src="img/g-mesa-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span> quem já comeu de tudo.”<cite>Inês Moura, chef e sócia</cite></blockquote>
+  <div class="intro">
+   <h2>Uma jabuticabeira, uma casa de 1938 e uma cozinheira teimosa.</h2>
+   <p>A chef Inês Moura cresceu entre o fogão a lenha da avó Celeste e as panelas das festas de bairro. Depois de anos cozinhando em feiras e eventos, voltou para a casa da família e decidiu abrir as portas do quintal.</p>
+  </div>
+  <div class="tline">
+   <div class="st"><strong>1938</strong><h3>A casa</h3><p>Construída por imigrantes portugueses, a casa ganha no quintal uma muda de jabuticabeira, plantada por quem nem imaginava o restaurante.</p></div>
+   <div class="st"><strong>2014</strong><h3>A feira</h3><p>Inês começa com uma barraca de pastel de angu na feira de Santa Tereza. A fila de sábado vira assunto no bairro.</p></div>
+   <div class="st"><strong>2019</strong><h3>A porta aberta</h3><p>Depois de um ano de reforma, a casa abre com doze mesas, um forno a lenha e a cozinha à vista do salão.</p></div>
+   <div class="st"><strong>Hoje</strong><h3>O quintal inteiro</h3><p>A horta ocupa o terreno dos fundos, o salão chegou a vinte e oito lugares e a varanda recebe quem chega com cachorro.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band gal" id="ambiente">
+ <div class="head">
+  <h2 class="d">O lugar</h2>
+  <div class="gnav"><button class="rb" id="gp" aria-label="Imagem anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rb" id="gn" aria-label="Próxima imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ </div>
+ <div class="track" id="track" tabindex="0" aria-label="Galeria do ambiente: salão, varanda, horta e a brasa sempre acesa. Use as setas para navegar"></div>
+ <div class="dots" id="dots"></div>
+</section>
+
+<section class="band visit" id="visite">
+ <div class="wrap">
+  <div class="vis">
+   <h2 class="d">Visite</h2>
+   <p class="sub">Na esquina mais arborizada de Santa Tereza.</p>
+   <div class="hrs" id="hrs"></div>
+   <div class="addr">
+    <div><h3>Endereço</h3><p>Rua Ilhéus, 214, Santa Tereza<br>Belo Horizonte, MG<br>A três quadras da praça Duque de Caxias.</p></div>
+    <div><h3>Como chegar</h3><p>Estacionamento conveniado na rua de trás. Bicicletário na entrada. Salão térreo com acesso sem degraus e banheiro acessível.</p></div>
+    <div><h3>Grupos e eventos</h3><p>Para mesas acima de 12 pessoas ou o salão inteiro, fale com a gente pelo WhatsApp com uma semana de antecedência.</p></div>
+    <div><h3>Cachorros</h3><p>São bem-vindos na varanda, com água fresca e petisco da casa.</p></div>
+   </div>
+  </div>
+
+  <div class="res" id="reservas">
+   <h2 class="d">Reserve</h2>
+   <p class="lede">Preencha os dados e envie pelo WhatsApp. Confirmamos em até duas horas, dentro do horário de funcionamento.</p>
+   <div class="fg">
+    <div class="w"><label for="rNome">Nome</label><input class="fi" id="rNome" autocomplete="name" placeholder="Como devemos chamar você?"></div>
+    <div><label for="rData">Data</label><input class="fi" id="rData" type="date"></div>
+    <div><label for="rHora">Horário</label><select class="fi" id="rHora"></select></div>
+    <div><label for="rPessoas">Pessoas</label><select class="fi" id="rPessoas"></select></div>
+    <div><label for="rOcasiao">Ocasião</label><select class="fi" id="rOcasiao"><option value="">Nenhuma em especial</option><option>Aniversário</option><option>Encontro a dois</option><option>Almoço de trabalho</option><option>Comemoração em família</option></select></div>
+    <div class="w"><label for="rObs">Observações</label><textarea class="fi" id="rObs" placeholder="Alergias, cadeira para bebê, mesa na varanda…"></textarea></div>
+   </div>
+   <div class="msg" id="msg" aria-live="polite"></div>
+   <p class="warn" id="warn" aria-live="polite"></p>
+   <a class="btn" id="send" href="#">
+    <svg aria-hidden="true"><use href="#i-wa"/></svg>
+    Enviar reserva pelo WhatsApp</a>
+   <div class="alt"><span>WhatsApp (31) 95555-0123</span><span>Telefone (31) 5555-0123</span></div>
+  </div>
+ </div>
+</section>
+
+<footer class="dark">
+ <div class="wrap">
+  <div class="fcols">
+   <div class="call"><p>Lenha acesa de terça a domingo.</p><a class="btn ghost" href="#reservas">Fazer uma reserva</a></div>
+   <div><h4>Visite</h4><p>Rua Ilhéus, 214<br>Santa Tereza, Belo Horizonte, MG</p><h4 style="margin-top:22px">Horários</h4><ul><li>Ter a qui: das 12h às 15h e das 19h às 23h</li><li>Sex e sáb: das 12h às 16h e das 19h às 0h</li><li>Dom: das 12h às 17h</li><li>Segunda: fechado</li></ul></div>
+   <div><h4>Navegue</h4><ul><li><a href="#conceito">A casa</a></li><li><a href="#cardapio">Cardápio</a></li><li><a href="#destaques">Pratos em destaque</a></li><li><a href="#historia">História</a></li><li><a href="#ambiente">Ambiente</a></li></ul></div>
+   <div><h4>Contato</h4><ul><li><a class="wa-link" href="#" data-msg="Olá, Casa Jabuticaba!">WhatsApp (31) 95555-0123</a></li><li>Telefone (31) 5555-0123</li><li>Instagram @casa.jabuticaba</li></ul></div>
+  </div>
+  <div class="fbot"><span>Casa Jabuticaba, cozinha brasileira de brasa e quintal.</span><span>Prévia comercial de um restaurante fictício: nomes, endereço, contatos e preços são ilustrativos. Fotos de banco de imagens (Unsplash), meramente ilustrativas.</span></div>
+ </div>
+</footer>
+
+<a class="wa wa-link" href="#" data-msg="Olá, Casa Jabuticaba! Gostaria de reservar uma mesa." aria-label="Reservar pelo WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Reservar</span></a>
+
+<dialog id="dlg" aria-label="Detalhes"><button class="x" id="dx" aria-label="Fechar">×</button><div id="dc"></div></dialog>
+
+<script>
+{
+const WA = '5531955550123';
+const waUrl = m => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- photos ---------- */
+const dish = (x,sizes) => `src="img/${x.id}-360.webp" srcset="img/${x.id}-360.webp 360w, img/${x.id}-900.webp 900w" sizes="${sizes}" alt="${esc(x.n)}" width="900" height="900" decoding="async"`;
+const pic = (x,sizes) => `<img class="pv" ${dish(x,sizes)} loading="lazy">`;
+
+/* ---------- menu data ---------- */
+const CATS = [['entradas','Para começar'],['brasa','Da brasa'],['panela','Da panela'],['doces','Sobremesas'],['bebidas','Bebidas']];
+const D = [
+ {id:'pastel',c:'entradas',n:'Pastel de angu com ora-pro-nóbis',d:'Massa de fubá crocante, recheio de ora-pro-nóbis refogada e queijo canastra, com geleia de pimenta biquinho.',pr:38,t:['Vegetariano','Sem glúten']},
+ {id:'paoq',c:'entradas',n:'Pão de queijo na brasa',d:'Pães de queijo de canastra meia-cura, tostados na grelha, com manteiga de garrafa defumada e flor de sal.',pr:32,t:['Vegetariano','Sem glúten']},
+ {id:'tartare',c:'entradas',n:'Tartare de carne de sol com gema curada',d:'Carne de sol picada na ponta da faca, gema curada no sal, castanha tostada e chips de mandioca.',pr:48,t:['Sem glúten']},
+ {id:'quiabo',c:'entradas',n:'Quiabo recheado na brasa',d:'Quiabo aberto e recheado com linguiça artesanal e queijo canastra, tostado na grelha e finalizado com cheiro-verde.',pr:39,t:['Sem glúten']},
+ {id:'peixe',c:'brasa',n:'Peixes de rio na brasa',d:'Peixes inteiros de criação sustentável, assados na lenha, com vinagrete de maxixe, limão-cravo e arroz de jambu.',pr:98,t:['Sem glúten']},
+ {id:'ancho',c:'brasa',n:'Bife ancho na lenha',d:'Corte de boi criado a pasto, maturado por 21 dias, com legumes da horta tostados na grelha e molho de jabuticaba do nosso quintal.',pr:132,t:['Sem glúten']},
+ {id:'galeto',c:'brasa',n:'Galeto na brasa com tucupi',d:'Galeto marinado na cachaça e assado no carvão, com tucupi, folhas de jambu e farofa de banana.',pr:89,t:[]},
+ {id:'abobora',c:'brasa',n:'Abóbora cabotiá na brasa',d:'Assada por horas nas cinzas, com coalhada de castanha, pesto de taioba e sementes tostadas.',pr:72,t:['Vegetariano','Vegano','Sem glúten']},
+ {id:'moqueca',c:'panela',n:'Moqueca de peixe com banana-da-terra',d:'Peixe branco, banana-da-terra, leite de coco, urucum e pimenta de cheiro na panela de barro, com pirão e arroz.',pr:92,t:['Sem glúten']},
+ {id:'arroz',c:'panela',n:'Arroz cremoso de cogumelos do mato',d:'Arroz no caldo de legumes defumados, cogumelos de produtores da Serra do Cipó e queijo canastra ralado na hora.',pr:76,t:['Vegetariano','Sem glúten']},
+ {id:'frango',c:'panela',n:'Frango caipira ensopado',d:'Frango caipira cozido devagar com açafrão-da-terra e tomate, servido com angu mole e couve fina.',pr:74,t:['Sem glúten']},
+ {id:'pudim',c:'doces',n:'Pudim de leite da fazenda',d:'Leite fresco e ovos caipiras, calda de caramelo no ponto e raspas de casca de jabuticaba.',pr:28,t:['Vegetariano','Sem glúten']},
+ {id:'bolinho',c:'doces',n:'Bolinho de fubá com sorvete de queijo',d:'Bolinho quente de fubá com erva-doce, sorvete de queijo canastra e calda de doce de leite.',pr:32,t:['Vegetariano']},
+ {id:'chocolate',c:'doces',n:'Bolo de cacau com sorvete de creme',d:'Bolo úmido de cacau do sul da Bahia, sorvete de creme e frutas vermelhas.',pr:34,t:['Vegetariano']},
+ {id:'caipi',c:'bebidas',n:'Caipirinha de limão-cravo',d:'Limão-cravo do quintal, açúcar demerara e cachaça prata de Salinas. Na safra, peça a versão de jabuticaba.',pr:34,t:['Vegano','Sem glúten']},
+ {id:'rabo',c:'bebidas',n:'Rabo de galo da casa',d:'Cachaça envelhecida em amburana, vermute tinto e bitter de cascas, com gelo grande e casca de laranja.',pr:38,t:['Vegano','Sem glúten']},
+ {id:'soda',c:'bebidas',n:'Soda de caju e hibisco',d:'Caju fermentado, hibisco, água com gás e rodelas de fruta desidratada. Sem álcool.',pr:18,t:['Vegano','Sem glúten']},
+ {id:'cafe',c:'bebidas',n:'Café coado da Mantiqueira',d:'Grão especial de pequena torrefação mineira, coado na hora, com um biscoito de polvilho da casa.',pr:12,t:['Vegano','Sem glúten']}
+];
+const brl = v => 'R$ ' + v;
+const chips = x => x.t.map(t=>`<span class="chip${t!='Sem glúten'?' v':''}">${t}</span>`).join('');
+
+/* ---------- featured ---------- */
+const FE = ['peixe','ancho','abobora','pudim'].map(id=>D.find(x=>x.id==id));
+$('fgrid').innerHTML = FE.map(x=>`<button class="fd" data-id="${x.id}"><div class="ph">${pic(x,'(max-width:520px) 104px, 168px')}</div><div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="pr">${brl(x.pr)}</div></div></button>`).join('');
+
+/* ---------- menu ---------- */
+let cur = 'todos', armed = false;
+$('tabs').innerHTML = [['todos','Tudo']].concat(CATS).map(([k,l])=>`<button data-c="${k}" aria-pressed="${k==cur}">${l}<small>${k=='todos'?D.length:D.filter(x=>x.c==k).length}</small></button>`).join('');
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function drawMenu(){
+ const need = ['fVeg','fVgn','fSg'].filter(i=>$(i).checked).map(i=>$(i).value);
+ const q = norm($('q').value.trim());
+ const ok = x => (cur=='todos'||x.c==cur) && need.every(t=>x.t.includes(t)) && (!q || norm(x.n+' '+x.d).includes(q));
+ const html = CATS.map(([k,l])=>{
+  const its = D.filter(x=>x.c==k && ok(x));
+  if(!its.length) return '';
+  return `<div class="cat"><h3>${l}<small>${its.length} ${its.length>1?'opções':'opção'}</small></h3><div class="items">${its.map((x,i)=>`<button class="it" data-id="${x.id}" style="animation-delay:${i*40}ms">${pic(x,'76px')}<div><div class="tl"><b>${esc(x.n)}</b><i></i><span>${brl(x.pr)}</span></div><p>${esc(x.d)}</p><div class="chips">${chips(x)}</div></div></button>`).join('')}</div></div>`;
+ }).join('');
+ $('list').innerHTML = html || `<p class="empty">Nenhum prato com esses filtros. Tente outra combinação ou limpe a busca.</p>`;
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;for(const t of $('tabs').children)t.setAttribute('aria-pressed',t==b);drawMenu()});
+for(const i of ['fVeg','fVgn','fSg','q'])$(i).addEventListener('input',drawMenu);
+drawMenu();
+
+/* ---------- gallery ---------- */
+const G = [
+ {f:'g-salao',t:'O salão',d:'Madeira escura, luz baixa e mesas sem pressa: o salão principal recebe vinte e oito pessoas.'},
+ {f:'g-brasa',t:'A brasa',d:'Grelha de ferro sobre lenha de reflorestamento, acesa desde as dez da manhã.'},
+ {f:'g-horta',t:'A horta do quintal',d:'Canteiros elevados nos fundos da casa, de onde saem ervas, folhas e pimentas.'},
+ {f:'g-balcao',t:'Balcão de cachaças',d:'Mais de sessenta rótulos de alambiques mineiros, servidos em doses ou em drinques.'},
+ {f:'g-mesa',t:'Mesa posta para dividir',d:'Pratos ao centro, tábuas de madeira e louça de cerâmica feita à mão.'},
+ {f:'g-cozinha',t:'A cozinha aberta',d:'Finalização dos pratos à vista do salão: quem quiser pode assistir de perto.'}
+];
+const gimg = (g,sizes,lazy=true) => `<img src="img/${g.f}-800.webp" srcset="img/${g.f}-480.webp 480w, img/${g.f}-800.webp 800w, img/${g.f}-1400.webp 1400w" sizes="${sizes}" alt="${esc(g.t)}" width="1400" height="933"${lazy?' loading="lazy"':''} decoding="async">`;
+$('track').innerHTML = G.map((g,i)=>`<button class="gi" data-i="${i}"><div class="ph">${gimg(g,'(max-width:487px) 78vw, 380px')}</div><figcaption><b>${esc(g.t)}</b><span>${i+1} de ${G.length}</span></figcaption></button>`).join('');
+$('dots').innerHTML = G.map((g,i)=>`<button data-i="${i}" aria-label="Ir para ${esc(g.t)}" aria-current="${i==0}"></button>`).join('');
+const items = [...$('track').children];
+const goTo = i => { i=(i+G.length)%G.length; $('track').scrollTo({left:items[i].offsetLeft-$('track').offsetLeft,behavior:'smooth'}) };
+const curIdx = () => { const L=$('track').scrollLeft; let b=0,d=1e9; items.forEach((el,i)=>{const dd=Math.abs(el.offsetLeft-$('track').offsetLeft-L);if(dd<d){d=dd;b=i}}); return b };
+$('gp').addEventListener('click',()=>goTo(curIdx()-1));
+$('gn').addEventListener('click',()=>goTo(curIdx()+1));
+$('track').addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();goTo(curIdx()+1)}if(e.key=='ArrowLeft'){e.preventDefault();goTo(curIdx()-1)}});
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goTo(+b.dataset.i)});
+let st;$('track').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const c=curIdx();[...$('dots').children].forEach((d,i)=>d.setAttribute('aria-current',i==c))},80)});
+
+/* ---------- dialog (dish + lightbox) ---------- */
+const dlg=$('dlg');let mode=null,li=0;
+function showDish(id){
+ const x=D.find(d=>d.id==id);mode='d';
+ $('dc').innerHTML=`<div class="dl"><div class="art"><img ${dish(x,'(max-width:760px) 94vw, 580px')}></div><div class="tx"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><span class="cl">${CATS.find(c=>c[0]==x.c)[1]}</span><div class="chips">${chips(x)}</div><div class="pr">${brl(x.pr)}</div><div class="ctl"><a class="btn" href="${waUrl('Olá, Casa Jabuticaba! Quero reservar uma mesa para provar o prato '+x.n+'.')}" target="_blank" rel="noopener">Reservar para provar</a></div></div></div>`;
+ if(!dlg.open)dlg.showModal();
+}
+function showPhoto(i){
+ li=(i+G.length)%G.length;mode='g';const g=G[li];
+ $('dc').innerHTML=`<div class="dl wide"><div class="art">${gimg(g,'(max-width:760px) 94vw, 660px',false)}</div><div class="tx"><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><div class="ctl"><span>${li+1} de ${G.length}</span><button class="rb" data-m="-1" aria-label="Imagem anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rb" data-m="1" aria-label="Próxima imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>`;
+ if(!dlg.open)dlg.showModal();
+}
+document.addEventListener('click',e=>{
+ const d=e.target.closest('.fd,.it');if(d){fly(d.querySelector('img'),()=>showDish(d.dataset.id));return}
+ const g=e.target.closest('.gi');if(g){fly(g.querySelector('img'),()=>showPhoto(+g.dataset.i));return}
+ const m=e.target.closest('[data-m]');if(m){showPhoto(li+ +m.dataset.m)}
+});
+$('dx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target==dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(mode=='g'&&e.key=='ArrowRight')showPhoto(li+1);if(mode=='g'&&e.key=='ArrowLeft')showPhoto(li-1)});
+
+/* ---------- hours ---------- */
+const H=[[1,'Segunda',[]],[2,'Terça',[[12,15],[19,23]]],[3,'Quarta',[[12,15],[19,23]]],[4,'Quinta',[[12,15],[19,23]]],[5,'Sexta',[[12,16],[19,24]]],[6,'Sábado',[[12,16],[19,24]]],[0,'Domingo',[[12,17]]]];
+const now=new Date(),dow=now.getDay(),hh=now.getHours()+now.getMinutes()/60;
+const hf=h=>h==24?'0h':h+'h';
+$('hrs').innerHTML=H.map(([d,n,r])=>`<div class="hr${d==dow?' t':''}"><b>${n}${d==dow?' (hoje)':''}</b><span>${r.length?r.map(([a,b])=>'das '+hf(a)+' às '+hf(b)).join(' e '):'Fechado'}</span></div>`).join('');
+const today=H.find(x=>x[0]==dow)[2],openNow=today.find(([a,b])=>hh>=a&&hh<b);
+$('live').textContent=openNow?'Aberto agora':'Fechado agora';
+const next=today.find(([a])=>a>hh);
+$('liveSub').textContent=openNow?'Cozinha até '+hf(openNow[1]):next?'Abrimos hoje às '+hf(next[0]):'Terça a domingo';
+
+/* ---------- whatsapp + reservation ---------- */
+for(const a of document.querySelectorAll('.wa-link')){a.href=waUrl(a.dataset.msg);a.target='_blank';a.rel='noopener'}
+const hs=[];for(let h=12;h<=22;h++)for(const m of ['00','30'])if(!(h==22&&m=='30'))hs.push(h+':'+m);
+$('rHora').innerHTML=hs.map(h=>`<option${h=='20:00'?' selected':''}>${h}</option>`).join('');
+$('rPessoas').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}"${i==1?' selected':''}>${i+1} ${i?'pessoas':'pessoa'}</option>`).join('')+'<option value="13+">Mais de 12</option>';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+$('rData').min=ymd(now);
+{const d=new Date(now);d.setDate(d.getDate()+1);while(d.getDay()==1)d.setDate(d.getDate()+1);if(!$('rData').value)$('rData').value=ymd(d)}
+function upd(){
+ const n=$('rNome').value.trim(),dv=$('rData').value,h=$('rHora').value,p=$('rPessoas').value,oc=$('rOcasiao').value,ob=$('rObs').value.trim();
+ let ds='',warn='';
+ if(dv){const [y,m,d]=dv.split('-').map(Number),dt=new Date(y,m-1,d);ds=dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  const r=H.find(x=>x[0]==dt.getDay())[2],hn=+h.split(':')[0]+(+h.split(':')[1])/60;
+  if(!r.length)warn='Às segundas a casa fica fechada. Escolha outro dia.';
+  else if(!r.some(([a,b])=>hn>=a&&hn<=b-1))warn='Esse horário fica fora do funcionamento desse dia. Confira a tabela de horários.';}
+ const msg=`Olá, Casa Jabuticaba! Gostaria de reservar uma mesa.\n\nNome: ${n||'(preencha seu nome)'}\nData: ${ds||'(escolha a data)'}\nHorário: ${h}\nPessoas: ${p}${oc?'\nOcasião: '+oc:''}${ob?'\nObservações: '+ob:''}`;
+ $('msg').textContent=msg;$('warn').textContent=warn||(!n?'Preencha seu nome para enviar.':'');
+ $('send').href=waUrl(msg);$('send').target='_blank';$('send').rel='noopener';
+ const ok=!!(n&&!warn),was=!$('send').classList.contains('off');
+ $('send').classList.toggle('off',!ok);
+ if(ok&&!was&&armed){$('send').classList.remove('ready');void $('send').offsetWidth;$('send').classList.add('ready')}
+}
+for(const i of ['rNome','rData','rHora','rPessoas','rOcasiao','rObs']){$(i).addEventListener('input',upd);$(i).addEventListener('change',upd)}
+$('send').addEventListener('click',e=>{const named=$('rNome').value.trim();if(named&&!$('warn').textContent)return;e.preventDefault();$(named?'rData':'rNome').focus()});
+upd();
+
+/* ---------- motion ---------- */
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+/* the photo you tap travels into the detail view */
+function fly(src,open){
+ if(!document.startViewTransition||still.matches||!src){dlg.classList.remove('vt');open();return}
+ dlg.classList.add('vt');src.style.viewTransitionName='dish';let out;
+ const t=document.startViewTransition(()=>{src.style.viewTransitionName='';open();out=document.querySelector('#dc .art img');if(out)out.style.viewTransitionName='dish'});
+ t.finished.finally(()=>{if(out)out.style.viewTransitionName=''});
+}
+/* the quote opens its photos once, when reached */
+if(!still.matches){
+ const quote=document.querySelector('.story blockquote'),seen=new IntersectionObserver(([e])=>{if(e.isIntersecting){quote.classList.add('in');seen.disconnect()}},{threshold:.45});
+ quote.classList.add('arm');seen.observe(quote);
+}
+/* embers rising off the grill: one pre-drawn glow, stamped per particle; runs only while on screen */
+{const c=$('sparks'),x=c.getContext('2d'),hero=c.parentElement;let W,H2,P=[],raf=0,seen=true,last=0;
+ const R=32,glow=document.createElement('canvas');glow.width=glow.height=R*2;
+ {const g=glow.getContext('2d');g.globalCompositeOperation='lighter';for(const [r,f] of [[R,'rgba(255,120,45,.22)'],[R/3.2,'rgb(255,196,120)']]){g.fillStyle=f;g.beginPath();g.arc(R,R,r,0,7);g.fill()}}
+ const spawn=(y)=>({x:Math.random()*W,y:y??H2+10,v:40+Math.random()*110,s:1.2+Math.random()*2.6,p:Math.random()*6.3,l:0,m:4+Math.random()*6});
+ const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);W=hero.clientWidth;H2=hero.clientHeight;c.width=W*d;c.height=H2*d;x.setTransform(d,0,0,d,0,0);x.globalCompositeOperation='lighter';P=Array.from({length:Math.round(Math.min(130,Math.max(60,W/9)))},()=>spawn(H2*(.35+Math.random()*.65)))};
+ const tick=t=>{raf=requestAnimationFrame(tick);const dt=Math.min(.05,(t-last)/1000);last=t;x.clearRect(0,0,W,H2);
+  P.forEach((q,i)=>{q.l+=dt;q.y-=q.v*dt;q.x+=Math.sin(q.p+q.l*1.7)*14*dt;const k=q.l/q.m;if(k>=1||q.y<-10){P[i]=spawn();return}
+   const a=Math.sin(Math.PI*k)*(.55+.45*Math.sin(q.l*9+q.p));if(a<=0)return;const r=q.s*3.2;
+   x.globalAlpha=a;x.drawImage(glow,q.x-r,q.y-r,r*2,r*2)})};
+ const run=()=>{const on=seen&&!document.hidden&&!still.matches;if(on&&!raf){last=performance.now();raf=requestAnimationFrame(tick)}else if(!on&&raf){cancelAnimationFrame(raf);raf=0;x.clearRect(0,0,W,H2)}};
+ new ResizeObserver(size).observe(hero);size();
+ document.addEventListener('visibilitychange',run);still.addEventListener('change',run);
+ new IntersectionObserver(es=>{seen=es[0].isIntersecting;run()}).observe(hero);
+ run();}
+/* blocks rise and photos wipe open as they enter */
+if(!still.matches){
+ const io=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.style.transitionDelay=(n++*.12)+'s';el.classList.add('in');io.unobserve(el);setTimeout(()=>{el.style.transitionDelay='';el.classList.remove('lift','in')},2400)})},{rootMargin:'0px 0px -12% 0px'});
+ const po=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');po.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+ document.querySelectorAll('.concept h2,.concept .lede,.pil,.feat .head>*,.menu .head>*,.story .intro>*,.st,.gal .head h2,.vis>h2,.vis .sub,.addr>div,.res>h2,.fcols>div').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('lift');io.observe(el)}});
+ document.querySelectorAll('.fd,.gi').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('wipe');po.observe(el)}});
+}
+armed=true;
+
+/* ---------- nav ---------- */
+$('mt').addEventListener('click',()=>{const o=$('links').classList.toggle('o');$('nav').classList.toggle('o',o);$('mt').setAttribute('aria-expanded',o)});
+$('links').addEventListener('click',e=>{if(e.target.closest('a')){$('links').classList.remove('o');$('nav').classList.remove('o');$('mt').setAttribute('aria-expanded',false)}});
+}
+</script>
+</body>
+</html>
